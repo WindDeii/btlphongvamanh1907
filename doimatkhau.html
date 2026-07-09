@@ -1,0 +1,90 @@
+<!--
+  ============================================================================
+  TRANG ĐỔI MẬT KHẨU (doimatkhau.html) - STYLESHOP
+  ============================================================================
+  Trang cho phép người dùng ĐÃ ĐĂNG NHẬP đổi lại mật khẩu tài khoản. Trang
+  này bắt buộc phải đăng nhập mới xem được - nếu chưa đăng nhập, script.js
+  sẽ tự động đẩy sang trang đăng nhập, và quay lại đúng trang này sau khi
+  đăng nhập xong.
+  ============================================================================
+-->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đổi Mật Khẩu - STYLESHOP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+    <!-- Thanh menu trên cùng (giống mọi trang khách hàng khác) -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 border-bottom sticky-top shadow-sm">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand fw-bold fs-3 tracking-wide text-dark mb-0" href="index.html">STYLESHOP</a>
+            <div class="d-flex align-items-center gap-3">
+                <div id="account-nav" style="min-width: 40px; min-height: 40px;"></div>
+
+                <button class="btn btn-dark position-relative px-3 py-2 fw-medium rounded-1 btn-hover-scale" data-bs-toggle="modal" data-bs-target="#cartModal">
+                    <i class="bi bi-cart3"></i> <span class="d-none d-sm-inline">Giỏ hàng</span>
+                    <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-light">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Khung thẻ chứa form đổi mật khẩu, canh giữa màn hình -->
+    <div class="container my-5 d-flex justify-content-center">
+        <div class="card border-0 shadow-sm p-4 p-md-5" style="border-radius: 16px; max-width: 480px; width: 100%;">
+            <div class="text-center mb-4">
+                <i class="bi bi-shield-lock" style="font-size: 2.2rem; color:#ff4d4f;"></i>
+                <h4 class="fw-bold text-dark mt-3 mb-1">Đổi Mật Khẩu</h4>
+                <p class="text-muted small mb-0">Cập nhật mật khẩu đăng nhập của bạn</p>
+            </div>
+
+            <!-- Ô thông báo kết quả: ẩn sẵn, sẽ hiện màu đỏ nếu có lỗi (VD: mật
+                 khẩu hiện tại nhập sai) hoặc màu xanh nếu đổi thành công -->
+            <div id="changePwMsg" class="alert py-2 small" style="display:none;"></div>
+
+            <!-- 3 ô nhập: mật khẩu hiện tại (để xác minh đúng là chủ tài khoản),
+                 mật khẩu mới, và nhập lại mật khẩu mới để tránh gõ nhầm -->
+            <div class="mb-3">
+                <label class="form-label text-secondary fw-medium small">Mật khẩu hiện tại</label>
+                <input type="password" id="currentPassword" class="form-control py-2 bg-light border-0">
+            </div>
+            <div class="mb-3">
+                <label class="form-label text-secondary fw-medium small">Mật khẩu mới</label>
+                <input type="password" id="newPassword" class="form-control py-2 bg-light border-0">
+            </div>
+            <div class="mb-4">
+                <label class="form-label text-secondary fw-medium small">Xác nhận mật khẩu mới</label>
+                <input type="password" id="confirmPassword" class="form-control py-2 bg-light border-0">
+            </div>
+            <button type="button" class="btn btn-dark w-100 py-2 fw-medium rounded-pill" onclick="handleChangePassword()">Cập Nhật Mật Khẩu</button>
+        </div>
+    </div>
+
+    <!-- Khung giỏ hàng (popup) - giống hệt mọi trang khác -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-light border-bottom-0"><h5 class="modal-title fw-bold">Giỏ Hàng</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body p-0"><div id="cart-items" class="p-3"></div></div>
+                <div class="modal-footer justify-content-between bg-light border-top-0">
+                    <h5 class="fw-bold mb-0">Tổng: <span id="cart-total" class="text-danger">0</span> đ</h5>
+                    <button type="button" class="btn btn-dark px-4 py-2 fw-medium rounded-1">Thanh Toán</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chân trang rút gọn, chỉ còn dòng bản quyền -->
+    <footer class="custom-footer mt-5 pt-5 pb-3">
+        <div class="container text-center text-white"><p class="mb-2">&copy; 2026 STYLESHOP All Rights Reserved.</p></div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!--
+  ============================================================================
+  TRANG THÔNG TIN CÁ NHÂN (thongtincanhan.html) - STYLESHOP
+  ============================================================================
+  Trang hồ sơ cá nhân: xem và chỉnh sửa họ tên, số điện thoại, địa chỉ giao
+  hàng mặc định, và đổi ảnh đại diện. Riêng ô Email không cho sửa (chỉ để
+  xem) vì email dùng để đăng nhập. Nếu chưa đăng nhập, trang sẽ ẩn form đi
+  và chỉ hiện thông báo mời đăng nhập.
+  ============================================================================
+-->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông Tin Cá Nhân - STYLESHOP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+    <!-- Thanh menu trên cùng (giống mọi trang khách hàng khác) -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 border-bottom sticky-top shadow-sm">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand fw-bold fs-3 tracking-wide text-dark mb-0" href="index.html">STYLESHOP</a>
+            <div class="d-flex align-items-center gap-3">
+                <div id="account-nav" style="min-width: 40px; min-height: 40px;"></div>
+
+                <button class="btn btn-dark position-relative px-3 py-2 fw-medium rounded-1 btn-hover-scale" data-bs-toggle="modal" data-bs-target="#cartModal">
+                    <i class="bi bi-cart3"></i> <span class="d-none d-sm-inline">Giỏ hàng</span>
+                    <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-light">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= KHU VỰC HỒ SƠ CÁ NHÂN ================= -->
+    <div class="container my-5">
+        <h3 class="fw-bold mb-4 text-dark text-center">Hồ Sơ Của Tôi</h3>
+
+        <!-- Thông báo này ẩn sẵn (display:none) - script.js sẽ tự hiện nó lên
+             và ẩn form bên dưới đi nếu người dùng CHƯA đăng nhập -->
+        <div id="profileLoginBanner" class="alert alert-warning text-center" style="display:none; max-width: 600px; margin: 0 auto 24px;">
+            Vui lòng <a href="login.html?redirect=thongtincanhan.html" class="alert-link">đăng nhập</a> để xem và chỉnh sửa hồ sơ của bạn.
+        </div>
+
+        <!-- Toàn bộ form hồ sơ, script.js sẽ tự điền dữ liệu thật của người
+             dùng vào các ô bên dưới ngay khi mở trang (nếu đã đăng nhập) -->
+        <div id="profileFormArea" class="row justify-content-center">
+            <!-- Cột trái: ảnh đại diện + tên + nút đổi ảnh (chọn ảnh từ máy, ảnh
+                 sẽ được lưu lại ngay, không cần bấm "Lưu Thay Đổi") -->
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow-sm text-center p-4" style="border-radius: 16px;">
+                    <img id="profileAvatarImg" src="https://ui-avatars.com/api/?name=Me+Me&background=random&size=150" alt="Avatar" class="rounded-circle mx-auto mb-3 shadow-sm" style="width: 120px; height: 120px; object-fit: cover;">
+                    <h5 id="profileDisplayName" class="fw-bold text-dark">Me Me</h5>
+                    <p class="text-muted mb-3">Khách hàng thành viên</p>
+                    <input type="file" id="avatarInput" accept="image/*" class="d-none" onchange="changeAvatar(this)">
+                    <button type="button" class="btn btn-outline-dark btn-sm fw-medium rounded-pill px-4" onclick="document.getElementById('avatarInput').click()">Đổi Ảnh Đại Diện</button>
+                </div>
+            </div>
+            
+            <!-- Cột phải: form chỉnh sửa họ tên, email (không sửa được), số điện
+                 thoại và địa chỉ giao hàng mặc định -->
+            <div class="col-md-8">
+                <div class="card border-0 shadow-sm p-4 p-md-5" style="border-radius: 16px;">
+                    <form onsubmit="return false;">
+                        <div class="mb-3 row">
+                            <label class="col-sm-3 col-form-label fw-medium text-secondary">Họ và Tên</label>
+                            <div class="col-sm-9">
+                                <input type="text" id="profileName" class="form-control bg-light border-0 py-2" value="Me Me">
+                            </div>
+                        </div>
+                        <div class="mb-3 row">
+                            <label class="col-sm-3 col-form-label fw-medium text-secondary">Email</label>
+                            <div class="col-sm-9">
+                                <input type="email" id="profileEmail" class="form-control bg-light border-0 py-2" value="meme@styleshop.vn" readonly>
+                                <small class="text-muted">Email không thể thay đổi.</small>
+                            </div>
+                        </div>
+                        <div class="mb-3 row">
+                            <label class="col-sm-3 col-form-label fw-medium text-secondary">Số điện thoại</label>
+                            <div class="col-sm-9">
+                                <input type="text" id="profilePhone" class="form-control bg-light border-0 py-2" placeholder="Nhập số điện thoại...">
+                            </div>
+                        </div>
+                        <div class="mb-4 row">
+                            <label class="col-sm-3 col-form-label fw-medium text-secondary">Địa chỉ</label>
+                            <div class="col-sm-9">
+                                <textarea id="profileAddress" class="form-control bg-light border-0 py-2" rows="3" placeholder="Nhập địa chỉ giao hàng mặc định..."></textarea>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-9 offset-sm-3">
+                                <button type="button" class="btn btn-dark fw-medium px-5 py-2 rounded-pill" onclick="saveProfile()">Lưu Thay Đổi</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Khung giỏ hàng (popup) - giống hệt mọi trang khác -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-light border-bottom-0"><h5 class="modal-title fw-bold">Giỏ Hàng</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body p-0"><div id="cart-items" class="p-3"></div></div>
+                <div class="modal-footer justify-content-between bg-light border-top-0">
+                    <h5 class="fw-bold mb-0">Tổng: <span id="cart-total" class="text-danger">0</span> đ</h5>
+                    <button type="button" class="btn btn-dark px-4 py-2 fw-medium rounded-1">Thanh Toán</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chân trang (giống trang chủ nhưng rút gọn) -->
+    <footer class="custom-footer mt-5 pt-5 pb-3">
+        <div class="container text-center text-white">
+            <p class="mb-2">&copy; 2026 STYLESHOP All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

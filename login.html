@@ -1,0 +1,74 @@
+<!--
+  ============================================================================
+  TRANG ĐĂNG NHẬP (login.html) - STYLESHOP
+  ============================================================================
+  Trang cho phép khách hàng đăng nhập bằng email + mật khẩu. Có sẵn 1 tài
+  khoản demo để dùng thử. Đăng nhập thành công sẽ được đưa quay lại đúng
+  trang mà khách hàng định vào trước đó (ví dụ đang định đổi mật khẩu thì
+  sau khi đăng nhập sẽ được đưa thẳng tới trang đổi mật khẩu).
+  ============================================================================
+-->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập - STYLESHOP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+    <!-- Thanh menu trên cùng: chỉ có logo, không có nút tài khoản/giỏ hàng vì
+         đây là trang đăng nhập -->
+    <nav class="navbar navbar-light bg-white py-3 border-bottom shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3 tracking-wide text-dark mb-0" href="index.html">STYLESHOP</a>
+        </div>
+    </nav>
+
+    <!-- Khung thẻ (card) chứa toàn bộ form đăng nhập, được canh giữa màn hình -->
+    <div class="container d-flex align-items-center justify-content-center" style="min-height: calc(100vh - 89px);">
+        <div class="card border-0 shadow-sm p-4 p-md-5 my-5" style="border-radius: 16px; max-width: 420px; width: 100%;">
+            <div class="text-center mb-4">
+                <i class="bi bi-bag-heart" style="font-size: 2.5rem; color:#ff4d4f;"></i>
+                <h4 class="fw-bold text-dark mt-3 mb-1">Đăng Nhập</h4>
+                <p class="text-muted small mb-0">Đăng nhập để quản lý đơn hàng &amp; tài khoản của bạn</p>
+            </div>
+
+            <!-- Ô báo lỗi màu đỏ: ẩn sẵn, chỉ hiện chữ khi đăng nhập sai (email hoặc
+                 mật khẩu không đúng) -->
+            <div id="loginError" class="alert alert-danger py-2 small" style="display:none;"></div>
+
+            <!-- Form đăng nhập: khi bấm nút "Đăng Nhập", trang KHÔNG tải lại mà
+                 script.js sẽ tự kiểm tra email/mật khẩu ngay tại chỗ -->
+            <form onsubmit="return handleLogin(event)">
+                <div class="mb-3">
+                    <label class="form-label text-secondary fw-medium small">Email</label>
+                    <input type="email" id="loginEmail" class="form-control py-2 bg-light border-0" placeholder="email@example.com" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label text-secondary fw-medium small">Mật khẩu</label>
+                    <input type="password" id="loginPassword" class="form-control py-2 bg-light border-0" placeholder="Nhập mật khẩu" required>
+                </div>
+                <button type="submit" class="btn btn-dark w-100 py-2 fw-medium rounded-pill">Đăng Nhập</button>
+            </form>
+
+            <!-- Gợi ý sẵn 1 tài khoản demo để khách test thử, và đường dẫn quay
+                 lại trang chủ -->
+            <div class="text-center mt-4">
+                <div class="p-3 bg-light rounded-3 small text-muted">
+                    <i class="bi bi-info-circle me-1"></i> Tài khoản demo: <strong>meme@styleshop.vn</strong> / <strong>123456</strong>
+                </div>
+                <a href="index.html" class="d-block mt-3 text-decoration-none text-secondary small">
+                    <i class="bi bi-arrow-left me-1"></i>Quay lại trang chủ
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nạp script.js để xử lý phần đăng nhập phía trên -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

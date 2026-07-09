@@ -1,0 +1,417 @@
+/* ============================================================================
+   STYLESHOP - TỆP TRANG TRÍ GIAO DIỆN (styles.css)
+   ============================================================================
+   Tệp này quyết định MÀU SẮC, KHOẢNG CÁCH, HIỆU ỨNG DI CHUỘT... cho toàn bộ
+   trang web - tức là "hình thức" bên ngoài. Phần "nội dung" (chữ, hình ảnh,
+   nút bấm) nằm ở các tệp .html, còn "cách nó trông như thế nào" thì nằm ở
+   đây. Trang web cũng dùng thêm thư viện có sẵn Bootstrap (nạp trong các
+   tệp .html) để lo phần khung/lưới cơ bản; tệp này chỉ bổ sung thêm các
+   phần trang trí RIÊNG của STYLESHOP.
+   Mỗi khối bên dưới (nằm giữa dấu ngoặc { }) là style dành cho MỘT thành
+   phần cụ thể trên trang, được nhận diện qua "class" (ví dụ .hero-section)
+   hoặc "id" (ví dụ #cart-items) mà các tệp .html đang gắn vào thẻ HTML.
+   ============================================================================ */
+
+/* Nạp phông chữ Montserrat từ Google Fonts để dùng cho toàn bộ trang web */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+/* Cho phép cuộn trang mượt mà (trượt nhẹ nhàng) thay vì giật cục, áp dụng
+   khi bấm vào các đường dẫn kiểu "nhảy tới 1 phần trong cùng trang" */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Thiết lập chung cho toàn bộ trang: phông chữ, màu chữ mặc định và màu nền */
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: #333;
+    background-color: #fafafa;
+}
+
+/* Khoảng cách chữ cho Logo */
+.tracking-wide {
+    letter-spacing: 2px;
+}
+
+/* Banner lớn ở đầu trang chủ: ảnh nền + lớp phủ tối (gradient đen mờ dần)
+   để dòng chữ trắng bên trên dễ đọc hơn */
+/* --- Hero Section --- */
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), 
+                url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 70vh;
+    min-height: 500px;
+}
+
+/* Tạo bóng đổ cho chữ trên banner, giúp chữ trắng nổi bật trên nền ảnh */
+.shadow-text {
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* Hiệu ứng chữ trên banner trượt nhẹ từ trên xuống + mờ dần hiện ra khi
+   trang vừa mở (xem chi tiết chuyển động ở @keyframes fadeInDown bên dưới) */
+.hero-content {
+    animation: fadeInDown 1s ease-out;
+}
+
+/* Hiệu ứng phóng to nhẹ + đổ bóng khi rê chuột vào các nút/khối có hiệu
+   ứng này (dùng cho nút "Mua Sắm Ngay", các nút bấm nói chung...) */
+/* --- Component CSS --- */
+.btn-hover-scale {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s;
+}
+
+.btn-hover-scale:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Khung 1 "thẻ sản phẩm" trên trang chủ: viền mỏng, bo góc, hiệu ứng
+   chuyển động mượt khi có thay đổi (ví dụ khi rê chuột vào) */
+/* --- Card Sản Phẩm --- */
+.product-card {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    background: #fff;
+    overflow: hidden;
+}
+
+/* Khi rê chuột vào 1 thẻ sản phẩm: thẻ nhích lên nhẹ + đổ bóng đậm hơn,
+   tạo cảm giác thẻ đang "nổi" lên khỏi trang */
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+}
+
+/* Ảnh sản phẩm trong thẻ: luôn cao 280px và tự cắt vừa khung (không bị
+   méo ảnh dù ảnh gốc có kích thước khác nhau) */
+.card-img-top {
+    height: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Ảnh thu nhỏ (dùng trong khung giỏ hàng): ô vuông nhỏ 60x60px */
+.img-thumbnail-custom {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+/* Khung danh sách sản phẩm bên trong giỏ hàng: giới hạn chiều cao, nếu có
+   nhiều sản phẩm quá sẽ tự hiện thanh cuộn dọc thay vì kéo dài vô hạn */
+#cart-items {
+    max-height: 50vh;
+    overflow-y: auto;
+}
+
+/* Định nghĩa chuyển động "mờ dần + trượt xuống" dùng cho hiệu ứng ở trên
+   (banner trang chủ) */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Màu nền tối cho toàn bộ phần chân trang (footer) ở cuối mọi trang */
+/* --- FOOTER CHUYÊN NGHIỆP --- */
+.custom-footer {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+}
+
+/* Tiêu đề từng cột trong chân trang (chữ trắng, in hoa, đậm) */
+.footer-heading {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+/* Danh sách đường link trong chân trang: bỏ dấu chấm đầu dòng mặc định */
+.footer-links {
+    list-style: none;
+    padding-left: 0;
+}
+
+/* Khoảng cách giữa các dòng link trong chân trang */
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+/* Màu chữ + hiệu ứng đổi màu khi rê chuột cho từng đường link trong chân trang */
+.footer-links a {
+    color: #cccccc;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+}
+
+/* Icon mạng xã hội (Facebook/Instagram/Youtube) trong chân trang: kích
+   thước và khoảng cách với chữ bên cạnh */
+.social-links i {
+    font-size: 1.1rem;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* Ô nhập email đăng ký nhận ưu đãi: nền trắng nổi bật trên nền tối của footer */
+.newsletter-form .form-control {
+    border: 1px solid #fff;
+    background: #fff;
+    color: #333;
+    font-size: 0.85rem;
+}
+
+/* Bỏ viền sáng xanh mặc định của trình duyệt khi bấm vào ô nhập email */
+.newsletter-form .form-control:focus {
+    box-shadow: none;
+}
+
+/* Nút "GỬI NGAY" cạnh ô nhập email: trong suốt, chỉ có viền trắng */
+.btn-subscribe {
+    background-color: transparent;
+    color: #fff;
+    border: 1px solid #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0 15px;
+    transition: all 0.3s ease;
+}
+
+/* Khi rê chuột vào nút "GỬI NGAY": nền chuyển sang trắng, chữ chuyển tối */
+.btn-subscribe:hover {
+    background-color: #ffffff;
+    color: #1a1a1a;
+}
+
+/* Cỡ chữ nhỏ dùng cho các đoạn văn phụ trong chân trang (hiện không được dùng tới) */
+.footer-text-small {
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+/* Đường kẻ phân cách phía trên dòng bản quyền cuối chân trang, màu trắng mờ */
+.footer-bottom {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Màu nền xám nhạt cho toàn bộ trang Quản Trị (admin.html) */
+/* --- GIAO DIỆN TRANG ADMIN --- */
+.admin-body { 
+    background-color: #f4f7f6; 
+}
+
+/* Thanh menu trên cùng của trang Quản Trị: nền tối kiểu gradient (chuyển
+   dần từ xám đậm sang đen) để phân biệt với trang khách hàng */
+.admin-header-bar {
+    background: linear-gradient(90deg, #1e293b, #0f172a);
+}
+
+/* Khung thẻ trắng bao quanh bảng sản phẩm trong trang Quản Trị: bo góc lớn
+   + đổ bóng nhẹ, trông hiện đại */
+.admin-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+/* Hàng tiêu đề của bảng sản phẩm (ID, Hình Ảnh, Tên...): nền xám rất nhạt,
+   chữ in hoa nhỏ, giãn cách chữ - kiểu trình bày bảng dữ liệu chuyên nghiệp */
+.admin-table thead th { 
+    background-color: #f8fafc; 
+    color: #64748b; 
+    font-size: 0.85rem; 
+    text-transform: uppercase; 
+    letter-spacing: 1px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+/* Từng ô dữ liệu trong bảng sản phẩm: khoảng đệm và đường kẻ phân cách mờ giữa các dòng */
+.admin-table td { 
+    padding: 1.2rem 0.5rem; 
+    color: #334155;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+/* Hiệu ứng chuyển động mượt cho mỗi dòng sản phẩm trong bảng */
+.admin-table tbody tr {
+    transition: all 0.2s ease;
+}
+/* Khi rê chuột vào 1 dòng sản phẩm trong bảng: nền hơi xanh nhạt + phóng to rất nhẹ */
+.admin-table tbody tr:hover { 
+    background-color: #f0f9ff;
+    transform: scale(1.002);
+}
+
+/* Ô tìm kiếm sản phẩm trong trang Quản Trị: bo tròn 2 đầu kiểu "viên thuốc" */
+.search-box {
+    border-radius: 30px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    transition: all 0.3s ease;
+}
+/* Khi đang gõ vào ô tìm kiếm: viền chuyển xanh + có quầng sáng nhẹ bao quanh */
+.search-box:focus-within {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+/* Bỏ viền sáng mặc định của trình duyệt bên trong ô tìm kiếm khi đang gõ */
+.search-box input:focus { box-shadow: none; }
+
+/* Nút "Thêm Sản Phẩm": nền màu xanh dương chuyển sắc (gradient), bo tròn 2 đầu */
+.btn-add-new {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    border: none;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+/* Khi rê chuột vào nút "Thêm Sản Phẩm": nút nhích lên nhẹ + đổ bóng xanh đậm hơn */
+.btn-add-new:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(37, 99, 235, 0.3);
+}
+
+/* Nhãn nhỏ hiển thị mã số sản phẩm (dạng #001) trong bảng quản trị */
+.id-badge {
+    background-color: #e2e8f0;
+    color: #475569;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* Kiểu chung cho các nút "Sửa" / "Xóa" trong bảng: bo góc, có icon + chữ nằm cùng hàng */
+.btn-action {
+    border-radius: 8px;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+.btn-action:hover { transform: translateY(-2px); }
+/* Menu sổ xuống của tài khoản (góc trên mọi trang khi đã đăng nhập): bo
+   góc lớn, đổ bóng rõ, có hiệu ứng mờ dần hiện ra */
+/* --- GIAO DIỆN DROPDOWN TÀI KHOẢN --- */
+.dropdown-menu {
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+    animation: fadeInDropdown 0.2s ease-in-out;
+}
+
+/* Từng dòng trong menu sổ xuống (VD: "Thông tin cá nhân", "Đăng xuất") */
+.dropdown-item {
+    transition: all 0.2s;
+    border-radius: 6px;
+}
+
+/* Khi rê chuột vào 1 dòng trong menu sổ xuống: nền xám rất nhạt + trượt nhẹ sang phải */
+.dropdown-item:hover {
+    background-color: #f8f9fa;
+    transform: translateX(5px); /* Trượt nhẹ sang phải khi di chuột */
+}
+
+/* Định nghĩa chuyển động "mờ dần hiện ra + trượt xuống nhẹ" cho menu sổ xuống tài khoản */
+@keyframes fadeInDropdown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* Nhãn chọn kích cỡ (S/M/L/XL) ở trang chi tiết sản phẩm: viền mỏng, bấm được */
+/* --- GIAO DIỆN TRANG CHI TIẾT SẢN PHẨM --- */
+.size-box {
+    border: 1px solid #dee2e6;
+    color: #495057;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+}
+/* Khi rê chuột vào 1 kích cỡ: viền và chữ chuyển màu đỏ cam của thương hiệu */
+.size-box:hover {
+    border-color: #ff4d4f;
+    color: #ff4d4f;
+}
+/* Kích cỡ ĐANG được chọn: viền + chữ màu đỏ cam đậm, có thêm viền phát sáng bao quanh */
+.size-box.active {
+    border-color: #ff4d4f;
+    color: #ff4d4f;
+    font-weight: bold;
+    box-shadow: 0 0 0 1px #ff4d4f;
+}
+/* Nút "MUA NGAY" ở trang chi tiết sản phẩm: chỉ có viền màu đỏ cam, nền trong suốt */
+.btn-buy-now {
+    border: 1px solid #ff4d4f !important;
+    color: #ff4d4f !important;
+    background: transparent;
+}
+/* Khi rê chuột vào nút "MUA NGAY": nền chuyển sang hồng rất nhạt */
+.btn-buy-now:hover {
+    background: #fff0f0 !important;
+}
+/* Nút "THÊM VÀO GIỎ HÀNG" ở trang chi tiết sản phẩm: nền đỏ cam đặc, chữ trắng */
+.btn-add-detail {
+    background-color: #ff4d4f !important;
+    border-color: #ff4d4f !important;
+    color: white !important;
+}
+/* Khi rê chuột vào nút "THÊM VÀO GIỎ HÀNG": màu nền đậm hơn một chút */
+.btn-add-detail:hover {
+    background-color: #ff2528 !important;
+}
+/* Ô tròn chọn màu sắc (Trắng/Xanh/Hồng/Đen) ở trang chi tiết sản phẩm */
+/* --- HIỆU ỨNG KHI CLICK CHỌN MÀU SẮC & ẢNH --- */
+.color-box {
+    transition: all 0.2s ease;
+}
+/* Màu ĐANG được chọn: phóng to nhẹ + có viền trắng rồi viền đỏ cam bao quanh,
+   giống hiệu ứng "khoanh tròn" lựa chọn */
+/* Tạo vòng đỏ bọc ngoài màu được chọn */
+.color-box.active {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px #ff4d4f; 
+}
+
+/* Ảnh nhỏ (thumbnail) bên dưới ảnh chính ở trang chi tiết sản phẩm, bấm vào
+   để đổi ảnh lớn phía trên */
+.thumb-img {
+    transition: all 0.2s ease;
+}
+/* Ảnh nhỏ ĐANG được chọn: sáng rõ hẳn lên (ảnh khác bị làm mờ bớt) + có viền đỏ cam */
+/* Ảnh nhỏ được chọn sẽ sáng lên và có viền đỏ */
+.thumb-img.active {
+    opacity: 1 !important;
+    border-color: #ff4d4f !important;
+    border-width: 2px !important;
+}
+/* Các huy hiệu hình chữ nhật nhỏ (VNPay/MoMo/VISA/Mastercard) ở chân trang -
+   dùng CSS vẽ thay cho ảnh logo thật vì không có sẵn file ảnh logo cục bộ */
+/* --- HUY HIỆU PHƯƠNG THỨC THANH TOÁN (thay cho ảnh logo cục bộ bị thiếu) --- */
+.payment-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 5px;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.72rem;
+    font-style: italic;
+    letter-spacing: 0.4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}

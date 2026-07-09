@@ -1,0 +1,76 @@
+<!--
+  ============================================================================
+  TRANG CHI TIẾT SẢN PHẨM (detail.html) - STYLESHOP
+  ============================================================================
+  Trang hiện đầy đủ thông tin của 1 sản phẩm cụ thể: ảnh lớn, giá, chọn màu
+  sắc/kích cỡ/số lượng, và 2 nút "Thêm Vào Giỏ Hàng" / "Mua Ngay". Trang này
+  không tự biết đang xem sản phẩm nào - mã sản phẩm được lấy từ chính đường
+  link đang mở (ví dụ detail.html?id=3), sau đó script.js dùng mã đó để tải
+  đúng thông tin sản phẩm và "vẽ" toàn bộ nội dung vào khung bên dưới.
+  ============================================================================
+-->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Sản Phẩm - STYLESHOP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white">
+    <!-- Thanh menu trên cùng (giống mọi trang khách hàng khác): logo, khu vực
+         tài khoản, và nút giỏ hàng -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 border-bottom sticky-top shadow-sm">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand fw-bold fs-3 tracking-wide text-dark mb-0" href="index.html">STYLESHOP</a>
+            <div class="d-flex align-items-center gap-3">
+                <div id="account-nav" style="min-width: 40px; min-height: 40px;"></div>
+
+                <button class="btn btn-dark position-relative px-3 py-2 fw-medium rounded-1 btn-hover-scale" data-bs-toggle="modal" data-bs-target="#cartModal">
+                    <i class="bi bi-cart3"></i> <span class="d-none d-sm-inline">Giỏ hàng</span>
+                    <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-light">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Khung trống này là nơi script.js sẽ vẽ toàn bộ nội dung chi tiết sản
+         phẩm vào; vòng xoay bên dưới chỉ hiện tạm trong lúc chờ tải dữ liệu -->
+    <main id="product-detail-container" class="container my-5 py-3">
+        <div class="text-center py-5">
+            <div class="spinner-border text-dark" role="status"></div>
+            <p class="mt-2 text-muted fw-medium">Đang tải chi tiết sản phẩm...</p>
+        </div>
+    </main>
+
+    <!-- Khung giỏ hàng (popup) - giống hệt mọi trang khác -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-light border-bottom-0"><h5 class="modal-title fw-bold">Giỏ Hàng</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body p-0"><div id="cart-items" class="p-3"></div></div>
+                <div class="modal-footer justify-content-between bg-light border-top-0">
+                    <h5 class="fw-bold mb-0">Tổng: <span id="cart-total" class="text-danger">0</span> đ</h5>
+                    <button type="button" class="btn btn-dark px-4 py-2 fw-medium rounded-1">Thanh Toán</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông báo nhỏ "Thêm vào giỏ hàng thành công!" - tự hiện khi bấm nút
+         Thêm Vào Giỏ trên trang này -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body fw-medium">Thêm vào giỏ hàng thành công!</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

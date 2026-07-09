@@ -1,0 +1,206 @@
+<!--
+  ============================================================================
+  TRANG CHỦ (index.html) - STYLESHOP
+  ============================================================================
+  Đây là trang đầu tiên khách hàng nhìn thấy khi vào website. Trang này gồm:
+  thanh menu trên cùng, banner lớn giới thiệu, ô tìm kiếm + lọc sản phẩm,
+  lưới hiển thị sản phẩm, và phần chân trang (footer).
+  Toàn bộ danh sách sản phẩm KHÔNG được viết cứng trong tệp này, mà được
+  tệp "script.js" tự động tải về và "vẽ" vào khung <div id="product-container">
+  ở bên dưới sau khi trang đã mở xong.
+  ============================================================================
+-->
+<!DOCTYPE html>
+<html lang="vi">
+<!-- PHẦN <head>: chứa các thiết lập kỹ thuật không hiển thị trực tiếp lên
+     màn hình (tiêu đề tab trình duyệt, bộ mã ký tự, và các thư viện
+     giao diện dùng chung cho cả trang) -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STYLESHOP - Cửa hàng Thời Trang</title>
+    <!-- Nạp thư viện Bootstrap: bộ khung giao diện có sẵn giúp trang web đẹp
+         và responsive (tự co giãn theo màn hình điện thoại/máy tính) mà
+         không cần tự viết CSS từ đầu -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ================= THANH MENU TRÊN CÙNG (dùng chung mọi trang) =================
+         Gồm: Logo STYLESHOP bên trái, và bên phải là khu vực tài khoản +
+         nút giỏ hàng -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 border-bottom sticky-top shadow-sm">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand fw-bold fs-3 tracking-wide text-dark mb-0" href="index.html">STYLESHOP</a>
+
+                <!-- Ô trống này sẽ được script.js tự động điền vào: hiện nút "Đăng
+                     Nhập" nếu chưa đăng nhập, hoặc ảnh đại diện + tên người
+                     dùng kèm menu sổ xuống nếu đã đăng nhập -->
+            <div class="d-flex align-items-center gap-3">
+                <div id="account-nav" style="min-width: 40px; min-height: 40px;"></div>
+
+                <!-- Nút Giỏ Hàng: bấm vào sẽ mở khung giỏ hàng (popup) định nghĩa ở
+                     cuối trang. Số màu đỏ trên góc nút là số lượng sản phẩm
+                     đang có trong giỏ, do script.js tự cập nhật -->
+                <button class="btn btn-dark position-relative px-3 py-2 fw-medium rounded-1 btn-hover-scale" data-bs-toggle="modal" data-bs-target="#cartModal">
+                    <i class="bi bi-cart3"></i> <span class="d-none d-sm-inline">Giỏ hàng</span>
+                    <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-light">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= BANNER LỚN (HERO) =================
+         Ảnh nền + dòng chữ giới thiệu to ở đầu trang, có nút "Mua Sắm Ngay"
+         để cuộn thẳng xuống phần danh sách sản phẩm bên dưới -->
+    <section class="hero-section d-flex align-items-center justify-content-center text-center text-white">
+        <div class="container hero-content">
+            <h1 class="display-3 fw-bold mb-3 shadow-text">Bộ Sưu Tập Mới 2026</h1>
+            <p class="lead mb-4 shadow-text">Khám phá phong cách thời trang dẫn đầu xu hướng cùng StyleShop.</p>
+            <a href="#product-section" class="btn btn-light text-dark px-5 py-3 rounded-pill fw-bold fs-5 btn-hover-scale">
+                Mua Sắm Ngay
+            </a>
+        </div>
+    </section>
+
+    <!-- ================= KHU VỰC SẢN PHẨM CHÍNH ================= -->
+    <main id="product-section" class="container my-5 py-4">
+        <h2 class="text-center fw-bold mb-5 text-uppercase">Sản Phẩm Nổi Bật</h2>
+        
+        <!-- Ô tìm kiếm theo tên + ô chọn lọc theo danh mục (Áo/Quần/Váy/Giày).
+             Mỗi khi gõ chữ hoặc đổi danh mục, script.js sẽ tự lọc lại danh
+             sách sản phẩm hiển thị bên dưới, không cần bấm nút nào thêm -->
+        <div class="row mb-5 justify-content-center">
+            <div class="col-md-5 mb-2">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+                    <input type="text" id="searchInput" class="form-control border-start-0 ps-0" placeholder="Tìm kiếm sản phẩm...">
+                </div>
+            </div>
+            <div class="col-md-3 mb-2">
+                <select id="categoryFilter" class="form-select shadow-sm">
+                    <option value="all">Tất cả danh mục</option>
+                    <option value="áo">Áo</option>
+                    <option value="quần">Quần</option>
+                    <option value="váy">Váy</option>
+                    <option value="giày">Giày</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Vòng xoay "Đang tải dữ liệu..." chỉ hiện tạm trong lúc chờ tải
+             sản phẩm từ mạng về; script.js sẽ tự ẩn ô này đi khi tải xong -->
+        <div id="loader" class="text-center my-5">
+            <div class="spinner-border text-dark" role="status"></div>
+            <p class="mt-2 text-muted fw-medium">Đang tải dữ liệu sản phẩm...</p>
+        </div>
+
+        <!-- Khung trống này chính là nơi từng "thẻ sản phẩm" (ảnh, tên, giá,
+             nút Thêm Vào Giỏ) sẽ được script.js tự động vẽ vào -->
+        <div class="row g-4" id="product-container"></div>
+    </main>
+
+    <!-- ================= CHÂN TRANG (FOOTER) - dùng chung mọi trang =================
+         Gồm 4 cột thông tin (giới thiệu, mạng xã hội, chăm sóc khách hàng,
+         đăng ký nhận ưu đãi) và 1 dòng cuối cùng ghi bản quyền + phương
+         thức thanh toán -->
+    <footer class="custom-footer mt-5 pt-5 pb-3">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h6 class="footer-heading">STYLESHOP DESIGN</h6>
+                    <ul class="footer-links">
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Tin tức</a></li>
+                        <li><a href="#">Hệ thống cửa hàng</a></li>
+                    </ul>
+                    <img src="https://webmedia.com.vn/images/2021/09/logo-da-thong-bao-bo-cong-thuong-mau-xanh.png" alt="Bộ Công Thương" style="max-width: 150px; margin-top: 10px;">
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h6 class="footer-heading">LIÊN KẾT VỚI CHÚNG TÔI</h6>
+                    <ul class="footer-links social-links">
+                        <li><a href="#"><i class="bi bi-facebook text-primary"></i> Facebook</a></li>
+                        <li><a href="#"><i class="bi bi-instagram text-danger"></i> Instagram</a></li>
+                        <li><a href="#"><i class="bi bi-youtube text-danger"></i> Youtube</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h6 class="footer-heading">CHĂM SÓC KHÁCH HÀNG</h6>
+                    <ul class="footer-links">
+                        <li><a href="#">Chính sách vận chuyển</a></li>
+                        <li><a href="#">Chính sách đổi trả hàng</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h6 class="footer-heading">ĐĂNG KÝ NHẬN ƯU ĐÃI</h6>
+                    <!-- Ô nhập email để đăng ký nhận ưu đãi. Khi bấm "GỬI NGAY", trang
+                         KHÔNG tải lại mà chỉ hiện thông báo cảm ơn (xem hàm
+                         subscribeNewsletter trong script.js) -->
+                    <form class="d-flex mb-3 newsletter-form" onsubmit="return subscribeNewsletter(event)">
+                        <input type="email" id="newsletterEmail" class="form-control rounded-0" placeholder="Nhập email của bạn" required>
+                        <button type="submit" class="btn rounded-0 btn-subscribe">GỬI NGAY</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Dòng cuối cùng của footer: bản quyền, biểu tượng các phương thức
+                 thanh toán được chấp nhận, và thông tin công ty -->
+            <div class="footer-bottom pt-4 border-top border-secondary text-center">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-3">
+                    <p class="mb-0 text-white">&copy; 2026 STYLESHOP All Rights Reserved</p>
+                    <div class="payment-methods mt-3 mt-md-0 d-flex align-items-center gap-2 flex-wrap justify-content-center">
+                        <span class="text-white small">Chúng tôi nhận thanh toán qua:</span>
+                        <span class="payment-badge" style="background:#0068ff;">VNPay</span>
+                        <span class="payment-badge" style="background:#d82d8b;">MoMo</span>
+                        <span class="payment-badge bg-white" style="color:#1a1f71;">VISA</span>
+                        <span class="payment-badge bg-white" style="color:#eb001b;">Mastercard</span>
+                    </div>
+                </div>
+                <h6 class="fw-bold text-white mb-2">CÔNG TY CỔ PHẦN THƯƠNG MẠI STYLESHOP VIỆT NAM</h6>
+                <p class="text-white mb-1" style="font-size: 0.85rem;">Trụ sở chính: Tầng 1, Tòa nhà ABC, Hà Nội</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= KHUNG GIỎ HÀNG (POPUP) - dùng chung mọi trang =================
+         Cửa sổ này ẩn sẵn, chỉ hiện ra khi bấm nút "Giỏ hàng" ở góc trên.
+         Danh sách sản phẩm bên trong (#cart-items) và tổng tiền (#cart-total)
+         đều do script.js tự vẽ dựa trên dữ liệu giỏ hàng đang lưu -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-light border-bottom-0">
+                    <h5 class="modal-title fw-bold">Giỏ Hàng Của Bạn</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div id="cart-items" class="p-3"></div>
+                </div>
+                <div class="modal-footer justify-content-between bg-light border-top-0">
+                    <h5 class="fw-bold mb-0">Tổng cộng: <span id="cart-total" class="text-danger">0</span> đ</h5>
+                    <button type="button" class="btn btn-dark px-4 py-2 fw-medium rounded-1">Tiến Hành Thanh Toán</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông báo nhỏ góc màn hình, tự hiện lên trong vài giây mỗi khi thêm
+         sản phẩm vào giỏ hàng thành công -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body fw-medium">Thêm vào giỏ hàng thành công!</div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nạp thư viện xử lý hiệu ứng của Bootstrap, rồi tới script.js - tệp
+         chứa toàn bộ "bộ não" xử lý của trang, PHẢI nạp sau cùng vì nó cần
+         dùng tới các phần tử HTML đã có ở phía trên -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
